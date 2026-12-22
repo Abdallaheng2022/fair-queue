@@ -16,14 +16,11 @@ flutter run --dart-define=SUPABASE_URL=http://10.0.2.2:54521 --dart-define=SUPAB
 (`10.0.2.2` is the host machine from the Android emulator.)
 
 ## Production
-Deployed to the Supabase project **nabd** (`ogwwypstgoahirrxhfrv`), which also hosts the nabd app.
-`supabase db push` refuses there (nabd's migrations are not in this folder). Do NOT run
-`migration repair`: it would rewrite nabd's history. Apply new migrations directly, in a transaction:
+Deployed to its own Supabase project **fair-queue** (`dysbqgkzhmadcedkqpwz`, Frankfurt).
+This folder is linked to it; apply new migrations with:
 ```bash
-{ echo begin; cat supabase/migrations/<file>.sql; echo commit; } > /tmp/m.sql
-supabase db query --linked -f /tmp/m.sql
+supabase db push
 ```
-Never revoke/grant on "all functions in schema public": that would hit nabd's functions.
 
 Build:
 ```bash
