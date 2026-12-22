@@ -16,17 +16,11 @@ flutter run --dart-define=SUPABASE_URL=http://10.0.2.2:54521 --dart-define=SUPAB
 (`10.0.2.2` is the host machine from the Android emulator.)
 
 ## Production
-The app uses the Supabase project `dysbqgkzhmadcedkqpwz` (the one in the build command below). An earlier
-deployment on the **nabd** project (`ogwwypstgoahirrxhfrv`), shared with the nabd app, is no longer used.
-
-Before applying anything, link to the right project: `supabase link --project-ref dysbqgkzhmadcedkqpwz`.
-Apply a new migration directly, in a transaction:
+Deployed to its own Supabase project **fair-queue** (`dysbqgkzhmadcedkqpwz`, Frankfurt).
+This folder is linked to it; apply new migrations with:
 ```bash
-{ echo 'begin;'; cat supabase/migrations/<file>.sql; echo 'commit;'; } > /tmp/m.sql
-supabase db query --linked -f /tmp/m.sql
+supabase db push
 ```
-Never revoke/grant on "all functions in schema public": the project may host other apps' functions.
-
 Then deploy the purchase check (secrets are listed at the top of its `index.ts`):
 ```bash
 supabase functions deploy verify-purchase --project-ref dysbqgkzhmadcedkqpwz
