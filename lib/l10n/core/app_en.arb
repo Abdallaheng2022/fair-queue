@@ -1,0 +1,90 @@
+{
+  "@@locale": "en",
+  "appName": "Fair Queue",
+  "notConfigured": "This build has no server address.\nRebuild with SUPABASE_URL and SUPABASE_ANON_KEY.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "language": "Language",
+  "systemLanguage": "Device language",
+  "modeLottery": "Lottery",
+  "modeWeighted": "Weighted lottery",
+  "modeFifo": "First come, first served",
+  "modeLotteryHelp": "Everyone registers during a period, then a lottery anyone can verify. Registration time does not matter.",
+  "modeWeightedHelp": "Like the lottery, but people who lost in earlier windows get a bigger chance (up to 5 times).",
+  "modeFifoHelp": "Whoever registers first gets the first slot. Suitable when there are enough slots for everyone.",
+  "errNotAllowed": "You do not have permission for this action.",
+  "errWindowClosed": "The registration window is closed.",
+  "errWindowOpen": "This service already has an open window. Run its draw first.",
+  "errUserNotFound": "No user with this email. They must sign in to the app once first.",
+  "errInvalidInput": "Invalid data. Check the fields.",
+  "errSignIn": "Sign in first.",
+  "errSlugTaken": "This organization code is taken. Choose another.",
+  "errSlugFormat": "Code: lowercase English letters, digits and hyphens, 3 to 30 characters.",
+  "errLogin": "Wrong email or password.",
+  "errOffline": "No internet connection.",
+  "errGeneric": "Something went wrong: {details}",
+  "@errGeneric": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "modeSeniority": "Lottery with waiting seniority",
+  "modeSeniorityHelp": "A lottery, but whoever has lost several times in a row gets a guaranteed slot next time. Nobody waits forever.",
+  "errPlanRequired": "This allocation mode is not in your organization's plan. Upgrade the plan first.",
+  "errNoShowPenalty": "You missed your last appointment, so you cannot register for this service for a few days.",
+  "errIdRequired": "The seniority mode needs an ID field (e.g. national ID) so each person is counted once.",
+  "errPlanLimit": "You have reached your plan's limit. Upgrade the plan to add more.",
+  "plansNameBusiness": "Business",
+  "plansSuitsBusiness": "For large centers that serve thousands of customers every month.",
+  "plansMonthly": "Up to {n} registrations a month",
+  "plansMonthlyUnlimited": "Unlimited registrations",
+  "plansVolumeNote": "The price follows your size: when your customers outgrow your plan, you move to the next one. Customers are never turned away.",
+  "usageOf": "This month: {used} of {limit} registrations",
+  "usageUnlimited": "This month: {used} registrations",
+  "usageNear": "You have used most of your plan this month. Upgrade to keep opening windows.",
+  "usageGrace": "You passed your plan's limit. Customers can still register, and you can open new windows until {date}. After that, upgrade.",
+  "usageBlocked": "You passed your plan's limit. Upgrade to open new windows. Open windows and bookings are not affected.",
+  "@plansMonthly": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageUnlimited": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageGrace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "errStoreUnavailable": "Google Play isn't available on this device. Install or update Google Play, then try again.",
+  "homeNavEntries": "Bookings",
+  "homeNavOrgs": "My orgs",
+  "homeNavAbout": "About",
+  "aboutDeleteAccount": "Delete my account",
+  "aboutDeleteTitle": "Delete your account?",
+  "aboutDeleteBody": "This permanently deletes your account and your registrations, and any organization where you are the only admin. This cannot be undone."
+}

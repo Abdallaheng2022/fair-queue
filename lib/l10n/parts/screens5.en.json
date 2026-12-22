@@ -1,0 +1,18 @@
+{
+  "winSeniorityExplain": "Waiting seniority: anyone who has lost {after} draws in a row gets a guaranteed slot this time. Up to {share}% of the slots go to the longest-waiting, the rest by lottery.",
+  "@winSeniorityExplain": {"placeholders": {"after": {"type": "int"}, "share": {"type": "int"}}},
+  "winSeniorityWaited": "{n, plural, =0{You have not lost a draw yet.} =1{You have waited 1 round.} other{You have waited {n} rounds.}} After {after} losses in a row, your slot is guaranteed.",
+  "@winSeniorityWaited": {"placeholders": {"n": {"type": "int"}, "after": {"type": "int"}}},
+  "winSeniorityProgress": "{n} of {after}",
+  "@winSeniorityProgress": {"placeholders": {"n": {"type": "int"}, "after": {"type": "int"}}},
+  "winSeniorityQualify": "You qualify for a guaranteed slot this round (up to {share}% of slots go to the longest-waiting).",
+  "@winSeniorityQualify": {"placeholders": {"share": {"type": "int"}}},
+  "winSeniorityTag": "{n, plural, =1{Seniority · waited 1 round} other{Seniority · waited {n} rounds}}",
+  "@winSeniorityTag": {"placeholders": {"n": {"type": "int"}}},
+  "winVerifySeniority": "Rows marked Seniority are ranked first (most losses first), then everyone else by lottery score. The check recomputes this too.",
+  "counterMarkNoShow": "Mark as no-show",
+  "counterNoShowTitle": "Mark as no-show?",
+  "counterNoShowBody": "Use this only if the person did not come. In seniority mode they will be blocked from this service for 14 days.",
+  "counterNoShowDone": "Marked as no-show",
+  "counterNoShowFailed": "No matching appointment to mark"
+}

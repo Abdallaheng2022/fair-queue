@@ -1,0 +1,598 @@
+{
+  "@@locale": "en",
+  "appName": "Fair Queue",
+  "notConfigured": "This build has no server address.\nRebuild with SUPABASE_URL and SUPABASE_ANON_KEY.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "language": "Language",
+  "systemLanguage": "Device language",
+  "modeLottery": "Lottery",
+  "modeWeighted": "Weighted lottery",
+  "modeFifo": "First come, first served",
+  "modeLotteryHelp": "Everyone registers during a period, then a lottery anyone can verify. Registration time does not matter.",
+  "modeWeightedHelp": "Like the lottery, but people who lost in earlier windows get a bigger chance (up to 5 times).",
+  "modeFifoHelp": "Whoever registers first gets the first slot. Suitable when there are enough slots for everyone.",
+  "errNotAllowed": "You do not have permission for this action.",
+  "errWindowClosed": "The registration window is closed.",
+  "errWindowOpen": "This service already has an open window. Run its draw first.",
+  "errUserNotFound": "No user with this email. They must sign in to the app once first.",
+  "errInvalidInput": "Invalid data. Check the fields.",
+  "errSignIn": "Sign in first.",
+  "errSlugTaken": "This organization code is taken. Choose another.",
+  "errSlugFormat": "Code: lowercase English letters, digits and hyphens, 3 to 30 characters.",
+  "errLogin": "Wrong email or password.",
+  "errOffline": "No internet connection.",
+  "errGeneric": "Something went wrong: {details}",
+  "@errGeneric": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "modeSeniority": "Lottery with waiting seniority",
+  "modeSeniorityHelp": "A lottery, but whoever has lost several times in a row gets a guaranteed slot next time. Nobody waits forever.",
+  "errPlanRequired": "This allocation mode is not in your organization's plan. Upgrade the plan first.",
+  "errNoShowPenalty": "You missed your last appointment, so you cannot register for this service for a few days.",
+  "errIdRequired": "The seniority mode needs an ID field (e.g. national ID) so each person is counted once.",
+  "errPlanLimit": "You have reached your plan's limit. Upgrade the plan to add more.",
+  "plansNameBusiness": "Business",
+  "plansSuitsBusiness": "For large centers that serve thousands of customers every month.",
+  "plansMonthly": "Up to {n} registrations a month",
+  "plansMonthlyUnlimited": "Unlimited registrations",
+  "plansVolumeNote": "The price follows your size: when your customers outgrow your plan, you move to the next one. Customers are never turned away.",
+  "usageOf": "This month: {used} of {limit} registrations",
+  "usageUnlimited": "This month: {used} registrations",
+  "usageNear": "You have used most of your plan this month. Upgrade to keep opening windows.",
+  "usageGrace": "You passed your plan's limit. Customers can still register, and you can open new windows until {date}. After that, upgrade.",
+  "usageBlocked": "You passed your plan's limit. Upgrade to open new windows. Open windows and bookings are not affected.",
+  "@plansMonthly": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageUnlimited": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageGrace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "errStoreUnavailable": "Google Play isn't available on this device. Install or update Google Play, then try again.",
+  "homeNavEntries": "Bookings",
+  "homeNavOrgs": "My orgs",
+  "homeNavAbout": "About",
+  "aboutDeleteAccount": "Delete my account",
+  "aboutDeleteTitle": "Delete your account?",
+  "aboutDeleteBody": "This permanently deletes your account and your registrations, and any organization where you are the only admin. This cannot be undone.",
+  "authTagline": "Appointments without the race or the brokers, for any organization that books customers.",
+  "authConfirmSent": "We sent a confirmation link to your email. Open it on this phone and the app will sign you in.",
+  "authEmail": "Email",
+  "authEmailInvalid": "Invalid email",
+  "authPassword": "Password",
+  "authPasswordShort": "At least {count} characters",
+  "@authPasswordShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authSignUp": "Create account",
+  "authSignIn": "Sign in",
+  "authHaveAccount": "I have an account: sign in",
+  "authNoAccount": "No account yet: create one",
+  "homeTabExplore": "Find",
+  "homeTabEntries": "My bookings",
+  "homeTabOrgs": "My orgs",
+  "homeTabAbout": "About",
+  "homeExploreTitle": "Find an organization",
+  "homeExploreHero": "Hello! Enter an organization's code to see its services and register.",
+  "homeEnterCode": "Enter the organization code",
+  "homeEnterCodeHelp": "The organization gives you a code like clinic-sami, or a QR code to scan.",
+  "homeOpen": "Open",
+  "homeExploreNote": "A general app for any organization, most useful when demand exceeds available slots. Details in \"About\".",
+  "homeEntriesHero": "Every appointment you registered for, and its result.",
+  "homeEntriesEmpty": "You haven't registered for any appointment yet.",
+  "homeStatusCancelled": "Cancelled",
+  "homeStatusRegistered": "Registered · draw {time}",
+  "@homeStatusRegistered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusSlot": "Your appointment: {time}",
+  "@homeStatusSlot": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusWaiting": "Waiting list · your rank {rank}",
+  "@homeStatusWaiting": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOrgsHero": "Organizations you manage or work at.",
+  "homeRoleAdmin": "Admin",
+  "homeRoleStaff": "Staff",
+  "homeOrgsEmpty": "You don't manage any organization. If you book appointments for customers, create yours.",
+  "homeCreateOrg": "Create a new organization",
+  "aboutHero": "Fair appointments: no race, no bots, no brokers.",
+  "aboutWhoTitle": "Who is this app for?",
+  "aboutWhoBody": "Any organization that books appointments for customers: a clinic, university, training center, shop, service office or government agency.",
+  "aboutWhereTitle": "Where does it help most?",
+  "aboutWhereBody": "When demand exceeds available slots, people race in the first second, bots grab slots and brokers resell them:",
+  "aboutWhereList": "• A doctor booked out for months\n• Course registration with limited seats\n• A limited product release\n• A crowded public service",
+  "aboutWhenNotTitle": "When don't you need it?",
+  "aboutWhenNotBody": "If your slots are enough for everyone, any normal booking app will do. You can also choose \"first come, first served\" here and it works like normal booking.",
+  "aboutHowTitle": "How does it work?",
+  "aboutHowBody": "1. The organization opens a registration window and publishes a fingerprint of a secret number before registration starts.\n2. Everyone registers once, any time during the window. Speed doesn't help.\n3. After closing, the draw runs and the secret is revealed, so anyone can redo the calculation on their phone and get the same result.\n4. An appointment belongs to its owner and can't be transferred. If cancelled, it goes automatically to the next in line.",
+  "aboutFairTitle": "Why not first come, first served? Is the lottery fair?",
+  "aboutFairBody": "• When slots are fewer than applicants, first-come rewards bots, faster internet and brokers who grab every slot in the first second and resell them.\n• In the lottery, everyone who registers before the deadline has exactly the same chance. Registering early gains nothing and registering later loses nothing; the deadline is public.\n• In weighted mode, those who lost before get extra chances, up to 5x.\n• Anyone can verify the draw themselves.\n• If there are enough slots for everyone, the organization can choose \"first come, first served\".",
+  "aboutSignOut": "Sign out",
+  "orgTitle": "Organization",
+  "orgNotFound": "No organization with this code.",
+  "orgYouAdmin": "You manage this organization",
+  "orgYouStaff": "You work at this organization",
+  "orgManage": "Manage organization and services",
+  "orgNoServices": "No services yet.",
+  "orgNoWindow": "No registration window right now",
+  "orgDrawn": "Draw done · {slots} slots",
+  "@orgDrawn": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "orgOpenUntil": "Registration open until {time} · {slots} slots · {count} registered",
+  "@orgOpenUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "slots": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "orgClosed": "Registration ended · awaiting the draw",
+  "orgOpen": "Open",
+  "orgClosedChip": "Closed",
+  "winTitle": "Appointments",
+  "winDrawn": "Draw done",
+  "winOpen": "Registration open",
+  "winClosed": "Registration closed",
+  "winClosesAt": "Registration closes: {time}",
+  "@winClosesAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "winClosedAt": "Registration closed: {time}",
+  "@winClosedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "winCommitLabel": "Fingerprint of the secret number, published before registration",
+  "winCloseAndAssign": "Close registration and assign slots",
+  "winCloseAndDraw": "Close registration and run the draw",
+  "winDrawConfirmTitle": "Run the draw?",
+  "winDrawConfirmBody": "Registration will close immediately. This cannot be undone.",
+  "winDrawDone": "Draw complete",
+  "winCounterCheck": "Counter check",
+  "winAlreadyRegistered": "This account or {idLabel} is already registered. One registration per person.",
+  "@winAlreadyRegistered": {
+    "placeholders": {
+      "idLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "winIdentifier": "identifier",
+  "winClosedNotRegistered": "Registration is closed. You didn't register for this window.",
+  "winRegisterOnce": "Register once",
+  "winNoRush": "No need to hurry: the first to register equals the last.",
+  "winFullName": "Full name",
+  "winEnterName": "Enter your name",
+  "winIdentHelper": "Stored as an encrypted fingerprint, not as a number. You'll be asked for it at the counter.",
+  "winEnterIdent": "Enter {idLabel}",
+  "@winEnterIdent": {
+    "placeholders": {
+      "idLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "winRegister": "Register",
+  "winYouCancelled": "You cancelled your registration in this window.",
+  "winCancelConfirmTitle": "Cancel registration?",
+  "winCancelLoseSlot": "Your slot will go to the next in line and can't be recovered.",
+  "winCancelNoDraw": "You won't enter the draw.",
+  "winCancelled": "Cancelled",
+  "winCancelMine": "Cancel my registration",
+  "winYouAreRegistered": "You're registered",
+  "winDrawAfter": "The draw runs after {time}. Come back then to see your result.",
+  "@winDrawAfter": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "winYourChances": "{count, plural, one{You have 1 chance} other{You have {count} chances because you didn't win in earlier windows.}}",
+  "@winYourChances": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "winWaitlist": "You're on the waiting list",
+  "winWaitlistRank": "Your position is {rank}. If someone ahead of you cancels, their slot moves to you automatically.",
+  "@winWaitlistRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "winYouGotSlot": "You have an appointment",
+  "winShowCode": "Show this code at the counter. It can't be transferred to anyone else.",
+  "winShowCodeWithId": "Show this code with your {idLabel} at the counter. It can't be transferred to anyone else.",
+  "@winShowCodeWithId": {
+    "placeholders": {
+      "idLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "winStatAttempts": "Requests sent",
+  "winStatRegistered": "Registered",
+  "winStatRejected": "Duplicates rejected",
+  "winStatSlots": "Available slots",
+  "winBoardTitle": "Public result",
+  "winBoardHint": "Long-press a name to cancel their appointment (e.g. no-show).",
+  "winBoardEmpty": "Nobody registered.",
+  "winStatusCancelled": "Cancelled",
+  "winStatusWaitlist": "Waiting list",
+  "winChances": "{count, plural, one{1 chance} other{{count} chances}}",
+  "@winChances": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "winYou": "You",
+  "winCancelEntryTitle": "Cancel {name}'s appointment?",
+  "@winCancelEntryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "winCancelEntryBody": "It will go to the next in line.",
+  "winVerifyBadCommit": "The secret number doesn't match the fingerprint published before registration.",
+  "winVerifyOk": "The secret number matches the fingerprint, and the order computed on your phone matches the published one exactly.",
+  "winVerifyBadOrder": "The secret number is correct, but the published order doesn't match the computation!",
+  "winVerifyTitle": "Trust no one: verify it yourself",
+  "winVerifyBody": "This is the secret number revealed after the draw. Your phone computes the order from it without asking the server.",
+  "winVerifyButton": "Recompute on my phone",
+  "counterTitle": "Counter check",
+  "counterCode": "Appointment code",
+  "counterShownIdent": "{idLabel} shown",
+  "@counterShownIdent": {
+    "placeholders": {
+      "idLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "counterCheck": "Check",
+  "counterValid": "Valid appointment",
+  "counterNoMatch": "No match: the code is wrong, cancelled, or doesn't belong to this person.",
+  "adminNewOrg": "New organization",
+  "adminNewOrgIntro": "The app works for any organization that schedules appointments. It helps most when demand for your slots exceeds what you can serve: the lottery ends the race, bot booking and slot reselling.",
+  "adminOrgDetails": "Organization details",
+  "adminOrgName": "Organization name",
+  "adminOrgNameHint": "Dr. Sami's Clinic",
+  "adminEnterName": "Enter the name",
+  "adminShareCode": "Share code",
+  "adminShareCodeHelper": "Customers type this code",
+  "adminSlugInvalid": "Lowercase English letters, digits and hyphens (3–30)",
+  "adminShortDescOptional": "Short description (optional)",
+  "adminCreate": "Create",
+  "adminShareTitle": "Share your organization with customers",
+  "adminShareHint": "Customers type this code in \"Find an organization\".",
+  "adminServices": "Services",
+  "adminNoServices": "No services yet",
+  "adminEdit": "Edit",
+  "adminOpenWindowTooltip": "Open a registration window",
+  "adminAddService": "Add service",
+  "adminTeam": "Team",
+  "adminTeamHelp": "Staff check appointments at the counter and cancel no-shows. Admins manage everything. The person must sign in to the app once before being added.",
+  "adminEmail": "Email",
+  "adminRoleStaff": "Staff",
+  "adminRoleAdmin": "Admin",
+  "adminRoleCustomer": "Customer",
+  "adminAdded": "Added",
+  "adminAdd": "Add",
+  "adminNewService": "New service",
+  "adminEditService": "Edit service",
+  "adminServiceDetails": "Service details",
+  "adminServiceName": "Service name",
+  "adminServiceNameHint": "First visit",
+  "adminBranchOptional": "Branch or location (optional)",
+  "adminDescOptional": "Description (optional)",
+  "adminAllocationMode": "How slots are allocated",
+  "adminPreventDuplicates": "Prevent duplicate registration",
+  "adminPreventDuplicatesHelp": "Always: one registration per account. You can also require a number that is checked at the counter, so one person cannot register with several accounts.",
+  "adminRequireId": "Ask the customer for an ID number",
+  "adminFieldName": "Field name",
+  "adminFieldNameHint": "ID number, file number, student number…",
+  "adminEnterFieldName": "Enter the field name",
+  "adminSave": "Save",
+  "adminSaved": "Saved",
+  "adminWindowTitle": "Window: {name}",
+  "@adminWindowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWhenCloses": "When does registration close?",
+  "adminFifoCloseHint": "You can also hand out slots earlier from the window page.",
+  "adminLotteryCloseHint": "Then press \"Run the lottery\" on the window page. You can also run it early.",
+  "adminSlotsToHandOut": "Slots to hand out",
+  "adminFromDay": "From {date}",
+  "@adminFromDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDaysCount": "Number of days",
+  "adminFromTime": "From {time}",
+  "@adminFromTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminToTime": "To {time}",
+  "@adminToTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSlotLength": "Slot length",
+  "adminMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@adminMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminTotalSlots": "{count, plural, =0{No slots} =1{Total: 1 slot} other{Total: {count} slots}}",
+  "@adminTotalSlots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminFirstSlotAfterClose": "The first slot must be after registration closes.",
+  "adminMaxSlots": "At most {max} slots per window.",
+  "@adminMaxSlots": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMoreSlots": "+{count} more",
+  "@adminMoreSlots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminRegistrationOpened": "Registration opened",
+  "adminOpenAndPublish": "Open registration and publish the secret's fingerprint",
+  "plansNameFree": "Free",
+  "plansNameFair": "Fair",
+  "plansNameSeniority": "Seniority",
+  "plansTitle": "Plans & prices",
+  "plansHero": "The organization pays for the plan. Customers always register for free.",
+  "plansCurrentIs": "Current plan: {plan}",
+  "@plansCurrentIs": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "plansCurrent": "Current plan",
+  "plansUpgrade": "Upgrade",
+  "plansChoose": "Choose",
+  "plansUpgraded": "Your organization is now on the {plan} plan",
+  "@plansUpgraded": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "plansFreePrice": "Free",
+  "plansPerMonth": "{price} / month",
+  "@plansPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "plansSuitsFree": "For places where demand rarely exceeds the slots: first come, first served.",
+  "plansSuitsFair": "For busy places where people race for slots: a fair, checkable lottery ends the race and the bots.",
+  "plansSuitsSeniority": "For scarce slots where some people keep losing: those who waited longest get a guaranteed turn.",
+  "plansFeatFifo": "First come, first served",
+  "plansFeatOneEntry": "One entry per ID",
+  "plansFeatSlotOwner": "Slot bound to its owner, checked at the counter",
+  "plansFeatReassign": "Cancelled slots reassigned automatically",
+  "plansFeatLottery": "Lottery: no race at the opening second",
+  "plansFeatWeighted": "Weighted lottery (priority groups get more chances)",
+  "plansFeatVerifiable": "Verifiable draw anyone can check",
+  "plansFeatNoSprint": "No sprint at the second registration opens",
+  "plansFeatBots": "Bots get just one entry, like everyone",
+  "plansFeatSeniority": "Lottery with waiting seniority: after N losses in a row, a guaranteed slot",
+  "plansFeatNoShow": "No-shows blocked for 14 days",
+  "plansCompareTitle": "Fair comparison",
+  "plansRowPrice": "Free registration for customers",
+  "plansRowOneEntry": "One entry per person",
+  "plansRowNoRace": "No race for the first second",
+  "plansRowBots": "Bots have no advantage",
+  "plansRowVerifiable": "Result can be verified",
+  "plansRowPriority": "Rewards those who waited",
+  "plansRowLosers": "Guaranteed slot after repeated losses",
+  "plansRowNoShow": "Penalty for no-shows",
+  "plansCompareLegend": "✓ included · ◐ partly (weighted lottery gives more chances, not a guarantee) · ✗ not included",
+  "plansNote": "Customers always register for free. Subscriptions renew monthly via Google Play and can be cancelled anytime.",
+  "plansTestMode": "Test mode: no real payment",
+  "adminPlanTitle": "Plan",
+  "adminPlanHelp": "Your plan decides which allocation modes your services can use.",
+  "adminPlansButton": "Plans & prices",
+  "adminNeedsPlan": "needs {plan}",
+  "@adminNeedsPlan": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSeniorTitle": "Waiting seniority",
+  "adminSeniorAfter": "Losses before a guaranteed slot",
+  "adminSeniorAfterHelp": "Whoever lost this many draws in a row gets a slot first (2–10).",
+  "adminSeniorShare": "Max % of slots guaranteed",
+  "adminSeniorShareHelp": "The rest are drawn by lottery as usual (10–100).",
+  "adminSeniorDays": "Days before losses expire",
+  "adminSeniorDaysHelp": "Older losses no longer count (7–365).",
+  "adminSeniorNoShow": "People who miss their slot are blocked for 14 days; staff mark no-shows at the counter.",
+  "adminSeniorNeedsId": "Required for seniority, so losses follow the person.",
+  "adminNumberRange": "Enter a whole number from {min} to {max}",
+  "@adminNumberRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutPlansTitle": "Plans",
+  "aboutPlansBody": "Organizations choose a plan; customers always register for free.",
+  "aboutPlanFree": "first come, first served.",
+  "aboutPlanFair": "per month: lottery, weighted lottery, verifiable draw, no race, bots get one entry.",
+  "aboutPlanSeniority": "per month: everything in Fair plus a guaranteed slot after repeated losses and a block for no-shows.",
+  "winSeniorityExplain": "Waiting seniority: anyone who has lost {after} draws in a row gets a guaranteed slot this time. Up to {share}% of the slots go to the longest-waiting, the rest by lottery.",
+  "@winSeniorityExplain": {
+    "placeholders": {
+      "after": {
+        "type": "int"
+      },
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "winSeniorityWaited": "{n, plural, =0{You have not lost a draw yet.} =1{You have waited 1 round.} other{You have waited {n} rounds.}} After {after} losses in a row, your slot is guaranteed.",
+  "@winSeniorityWaited": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "winSeniorityProgress": "{n} of {after}",
+  "@winSeniorityProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "winSeniorityQualify": "You qualify for a guaranteed slot this round (up to {share}% of slots go to the longest-waiting).",
+  "@winSeniorityQualify": {
+    "placeholders": {
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "winSeniorityTag": "{n, plural, =1{Seniority · waited 1 round} other{Seniority · waited {n} rounds}}",
+  "@winSeniorityTag": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "winVerifySeniority": "Rows marked Seniority are ranked first (most losses first), then everyone else by lottery score. The check recomputes this too.",
+  "counterMarkNoShow": "Mark as no-show",
+  "counterNoShowTitle": "Mark as no-show?",
+  "counterNoShowBody": "Use this only if the person did not come. In seniority mode they will be blocked from this service for 14 days.",
+  "counterNoShowDone": "Marked as no-show",
+  "counterNoShowFailed": "No matching appointment to mark"
+}
