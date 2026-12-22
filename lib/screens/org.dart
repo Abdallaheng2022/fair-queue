@@ -87,6 +87,8 @@ class _ServiceCard extends StatelessWidget {
         w != null &&
         w['drawn'] != true &&
         DateTime.parse(w['closes_at']).isAfter(DateTime.now());
+    // An undrawn window keeps the mode it opened with, even if the service was edited since.
+    final mode = w != null && w['drawn'] != true ? w['mode'] ?? service['mode'] : service['mode'];
     final status = w == null
         ? t.orgNoWindow
         : w['drawn'] == true
@@ -139,7 +141,7 @@ class _ServiceCard extends StatelessWidget {
                         style: TextStyle(color: cs.onSurfaceVariant),
                       ),
                     Text(status),
-                    Tag(modeLabel(context, service['mode']), color: cs.primary),
+                    Tag(modeLabel(context, mode), color: cs.primary),
                   ],
                 ),
               ),

@@ -2,6 +2,8 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'api.dart';
 
 /// Plans in order of power; each includes everything in the ones before it.
@@ -37,6 +39,15 @@ const demoBilling = bool.fromEnvironment('DEMO_BILLING');
 /// True when the plan allows the mode.
 bool planAllows(String plan, String mode) => planModes[plan]?.contains(mode) ?? false;
 
+/// Subscriptions among the phone's store purchases that were bought for this organization.
+List<GooglePlayPurchaseDetails> orgSubscriptions(List<GooglePlayPurchaseDetails> past, String orgId) => [
+  for (final p in past)
+    if (planProducts.containsValue(p.productID) &&
+        p.status == PurchaseStatus.purchased &&
+        p.billingClientPurchase.obfuscatedAccountId == orgId)
+      p,
+];
+
 class Billing {
   static bool get _storeUsable => !kIsWeb && !demoBilling;
 
@@ -59,7 +70,19 @@ class Billing {
     return out;
   }
 
-  /// Buys a plan for an organization; completes once the server has verified it and set the plan.
+  /// The organization's running store subscriptions on this phone (Android only).
+  static Future<List<GooglePlayPurchaseDetails>> _owned(String orgId) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return const [];
+    final r = await InAppPurchase.instance
+        .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>()
+        .queryPastPurchases()
+        .timeout(storeTimeout, onTimeout: () => throw Exception('store unavailable'));
+    // Buying without knowing the current subscription could charge twice.
+    if (r.error != null) throw Exception('store unavailable');
+    return orgSubscriptions(r.pastPurchases, orgId);
+  }
+
+  /// Buys a plan for an organization, replacing its current subscription if it has one; completes once the server has verified it and set the plan.
   static Future<void> buy(String orgId, String plan) async {
     final product = planProducts[plan]!;
     if (!_storeUsable) {
@@ -74,6 +97,13 @@ class Billing {
       onTimeout: () => throw Exception('store unavailable'),
     );
     if (details.productDetails.isEmpty) throw Exception('store unavailable');
+    final owned = await _owned(orgId);
+    for (final p in owned.where((p) => p.productID == product)) {
+      // Already paid for (e.g. the app closed before the server heard of it): only verify it.
+      await Api.verifyPurchase(orgId, product, p.verificationData.serverVerificationData);
+      if (p.pendingCompletePurchase) await iap.completePurchase(p);
+      return;
+    }
     final done = Completer<void>();
     late final StreamSubscription<List<PurchaseDetails>> sub;
     sub = iap.purchaseStream.listen((list) async {
@@ -93,7 +123,17 @@ class Billing {
     });
     try {
       await iap.buyNonConsumable(
-        purchaseParam: PurchaseParam(productDetails: details.productDetails.first, applicationUserName: orgId),
+        purchaseParam: owned.isEmpty
+            ? PurchaseParam(productDetails: details.productDetails.first, applicationUserName: orgId)
+            : GooglePlayPurchaseParam(
+                productDetails: details.productDetails.first,
+                applicationUserName: orgId,
+                // The new plan starts now; what is left of the old one is credited to it.
+                changeSubscriptionParam: ChangeSubscriptionParam(
+                  oldPurchaseDetails: owned.first,
+                  replacementMode: ReplacementMode.withTimeProration,
+                ),
+              ),
       );
       await done.future;
     } finally {

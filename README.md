@@ -21,6 +21,11 @@ This folder is linked to it; apply new migrations with:
 ```bash
 supabase db push
 ```
+Then deploy the purchase check (secrets are listed at the top of its `index.ts`):
+```bash
+supabase functions deploy verify-purchase --project-ref dysbqgkzhmadcedkqpwz
+```
+Order for a release: migration, then function, then the app.
 
 Build:
 ```bash
@@ -36,6 +41,7 @@ Output: `build/app/outputs/bundle/release/app-release.aab` (Google Play).
 
 ## Code map
 - `supabase/migrations/` all server logic (RLS closed tables, SQL functions)
+- `supabase/functions/verify-purchase/` checks purchases and renewals with Google Play
 - `lib/api.dart` RPC wrappers and error messages
 - `lib/lottery.dart` on-device draw verification
 - `lib/screens/` auth, home, org, window, admin, counter, about
