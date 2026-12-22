@@ -16,14 +16,22 @@ flutter run --dart-define=SUPABASE_URL=http://10.0.2.2:54521 --dart-define=SUPAB
 (`10.0.2.2` is the host machine from the Android emulator.)
 
 ## Production
-Deployed to the Supabase project **nabd** (`ogwwypstgoahirrxhfrv`), which also hosts the nabd app.
-`supabase db push` refuses there (nabd's migrations are not in this folder). Do NOT run
-`migration repair`: it would rewrite nabd's history. Apply new migrations directly, in a transaction:
+The app uses the Supabase project `dysbqgkzhmadcedkqpwz` (the one in the build command below). An earlier
+deployment on the **nabd** project (`ogwwypstgoahirrxhfrv`), shared with the nabd app, is no longer used.
+
+Before applying anything, link to the right project: `supabase link --project-ref dysbqgkzhmadcedkqpwz`.
+Apply a new migration directly, in a transaction:
 ```bash
-{ echo begin; cat supabase/migrations/<file>.sql; echo commit; } > /tmp/m.sql
+{ echo 'begin;'; cat supabase/migrations/<file>.sql; echo 'commit;'; } > /tmp/m.sql
 supabase db query --linked -f /tmp/m.sql
 ```
-Never revoke/grant on "all functions in schema public": that would hit nabd's functions.
+Never revoke/grant on "all functions in schema public": the project may host other apps' functions.
+
+Then deploy the purchase check (secrets are listed at the top of its `index.ts`):
+```bash
+supabase functions deploy verify-purchase --project-ref dysbqgkzhmadcedkqpwz
+```
+Order for a release: migration, then function, then the app.
 
 Build:
 ```bash
@@ -39,6 +47,7 @@ Output: `build/app/outputs/bundle/release/app-release.aab` (Google Play).
 
 ## Code map
 - `supabase/migrations/` all server logic (RLS closed tables, SQL functions)
+- `supabase/functions/verify-purchase/` checks purchases and renewals with Google Play
 - `lib/api.dart` RPC wrappers and error messages
 - `lib/lottery.dart` on-device draw verification
 - `lib/screens/` auth, home, org, window, admin, counter, about

@@ -9,9 +9,38 @@ SupabaseClient get _db => Supabase.instance.client;
 
 Future<dynamic> _rpc(String fn, [Json? params]) => _db.rpc(fn, params: params);
 
+/// Shortest time between two renewal checks of one organization.
+const renewalCheckEvery = Duration(minutes: 5);
+
+/// True when the caller is the organization's admin, its paid period has ended, and no check ran lately.
+bool renewalDue(Json org, DateTime now, DateTime? lastCheck) {
+  final until = DateTime.tryParse(org['plan_until'] ?? '');
+  return org['my_role'] == 'admin' &&
+      until != null &&
+      !until.isAfter(now) &&
+      (lastCheck == null || now.difference(lastCheck) >= renewalCheckEvery);
+}
+
 class Api {
-  static Future<Json?> getOrg(String slug) async =>
-      await _rpc('get_org', {'p_slug': slug}) as Json?;
+  /// Organization page. When its admin opens it after the paid period ended, asks the server to
+  /// check the store for a renewal first, so a subscription that renewed keeps its plan.
+  static Future<Json?> getOrg(String slug) async {
+    final org = await _rpc('get_org', {'p_slug': slug}) as Json?;
+    if (org == null || !renewalDue(org, DateTime.now(), _renewalChecked[org['id']])) return org;
+    _renewalChecked[org['id']] = DateTime.now();
+    try {
+      final r = await _db.functions.invoke('verify-purchase', body: {'org': org['id'], 'refresh': true});
+      if ((r.data as Json)['plan'] == null) return org;
+      return await _rpc('get_org', {'p_slug': slug}) as Json?;
+    } catch (e) {
+      debugPrint('renewal check failed: $e');
+      return org;
+    }
+  }
+
+  /// Last renewal check per organization id, so a really ended subscription isn't asked about on every load.
+  static final _renewalChecked = <String, DateTime>{};
+
   /// This month's registrations, limit and grace deadline for an organization (admin only).
   static Future<Json> orgUsage(String org) async =>
       await _rpc('org_usage', {'p_org': org}) as Json;
